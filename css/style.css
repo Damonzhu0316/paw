@@ -34,6 +34,21 @@ main {
   border-bottom: 1px solid #e0e0e0;
 }
 
+.header-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.5rem;
+}
+
+.avatar {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  margin-top: 0.2rem;
+}
+
 .name-zh {
   font-size: 1.8rem;
   font-weight: 700;
@@ -175,6 +190,49 @@ main {
   font-size: 0.82rem;
 }
 
+/* ===== 发表成果列表 ===== */
+.pub-list {
+  list-style: none;
+  padding: 0;
+}
+
+.pub-list li {
+  font-size: 0.9rem;
+  color: #444;
+  padding: 0.35rem 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.4rem;
+}
+
+.pub-list li .pub-date {
+  font-size: 0.82rem;
+  color: #999;
+  min-width: 4.5rem;
+  flex-shrink: 0;
+}
+
+.pub-list li .pub-title {
+  color: #2c2c2c;
+  flex: 1;
+  min-width: 200px;
+}
+
+.pub-list li .pub-id {
+  font-size: 0.78rem;
+  color: #bbb;
+  font-family: "SF Mono", "Cascadia Code", "Consolas", monospace;
+  flex-shrink: 0;
+}
+
+/* ===== 占位文字 ===== */
+.placeholder {
+  color: #bbb;
+  font-style: italic;
+  font-size: 0.9rem;
+}
+
 /* ===== 分割线 ===== */
 .divider {
   border: none;
@@ -197,6 +255,16 @@ main {
 
   .name-zh {
     font-size: 1.5rem;
+  }
+
+  .header-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .avatar {
+    width: 70px;
+    height: 70px;
   }
 
   .plain-list li .year {
