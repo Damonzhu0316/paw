@@ -250,6 +250,36 @@ body {
   flex-shrink: 0;
 }
 
+/* ===== 获奖折叠 ===== */
+.award-group {
+  margin-bottom: 1rem;
+}
+
+.award-summary {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #3a6ea5;
+  cursor: pointer;
+  margin-bottom: 0.5rem;
+  list-style: none;
+}
+
+.award-summary::-webkit-details-marker {
+  display: none;
+}
+
+.award-summary::before {
+  content: "▸ ";
+  display: inline-block;
+  transition: transform 0.15s ease;
+  font-size: 0.75rem;
+  vertical-align: 1px;
+}
+
+details[open] > .award-summary::before {
+  content: "▾ ";
+}
+
 /* ===== 占位文字 ===== */
 .placeholder {
   color: #bbb;
