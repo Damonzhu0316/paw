@@ -20,58 +20,58 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* ===== 主容器 ===== */
-main {
-  max-width: 720px;
-  margin: 0 auto;
-  padding: 3rem 1.5rem 2rem;
-}
-
-/* ===== Header ===== */
-.site-header {
-  margin-bottom: 2.5rem;
-  padding-bottom: 2rem;
-  border-bottom: 1px solid #e0e0e0;
-}
-
-.header-row {
+/* ===== 双栏布局 ===== */
+.layout {
   display: flex;
-  align-items: flex-start;
-  gap: 1.5rem;
+  max-width: 960px;
+  margin: 0 auto;
+  min-height: 100vh;
+}
+
+/* ===== 左侧固定栏 ===== */
+.sidebar {
+  width: 240px;
+  flex-shrink: 0;
+  padding: 3rem 1.5rem 2rem;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  border-right: 1px solid #eaeaea;
+  background: #fafafa;
 }
 
 .avatar {
-  width: 90px;
-  height: 90px;
+  width: 80px;
+  height: 80px;
   border-radius: 50%;
   object-fit: cover;
-  flex-shrink: 0;
-  margin-top: 0.2rem;
-}
-
-.name-zh {
-  font-size: 1.8rem;
-  font-weight: 700;
-  color: #1a1a1a;
-  letter-spacing: 0.05em;
-  margin-bottom: 0.15rem;
-}
-
-.name-en {
-  font-size: 1rem;
-  font-weight: 400;
-  color: #888;
   margin-bottom: 1rem;
 }
 
+.name-zh {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #1a1a1a;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.1rem;
+}
+
+.name-en {
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: #888;
+  margin-bottom: 0.8rem;
+}
+
 .email {
-  margin-bottom: 0.6rem;
+  margin-bottom: 0.8rem;
 }
 
 .email a {
   color: #3a6ea5;
   text-decoration: none;
-  font-size: 0.95rem;
+  font-size: 0.85rem;
 }
 
 .email a:hover {
@@ -79,14 +79,14 @@ main {
 }
 
 .affiliation {
-  font-size: 0.95rem;
-  color: #444;
+  font-size: 0.85rem;
+  color: #555;
   line-height: 1.6;
-  margin-bottom: 0.3rem;
+  margin-bottom: 0.6rem;
 }
 
 .advisor {
-  font-size: 0.9rem;
+  font-size: 0.82rem;
   color: #666;
   margin-bottom: 0.3rem;
 }
@@ -101,11 +101,27 @@ main {
 }
 
 .location {
-  font-size: 0.9rem;
+  font-size: 0.82rem;
   color: #999;
+  margin-bottom: 0.8rem;
 }
 
-/* ===== 内容区段 ===== */
+.extra-tag {
+  display: inline-block;
+  font-size: 0.75rem;
+  color: #3a6ea5;
+  background: #eef4fb;
+  padding: 0.15rem 0.6rem;
+  border-radius: 3px;
+}
+
+/* ===== 右侧内容区 ===== */
+.content {
+  flex: 1;
+  min-width: 0;
+  padding: 3rem 2.5rem 2rem;
+}
+
 .content-section {
   margin-bottom: 2.2rem;
 }
@@ -125,14 +141,14 @@ main {
 }
 
 .section-body p {
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   color: #444;
   line-height: 1.9;
 }
 
 /* ===== 子标签 ===== */
 .sub-label {
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   font-weight: 600;
   color: #3a6ea5;
   margin: 1rem 0 0.4rem;
@@ -149,7 +165,7 @@ main {
 }
 
 .plain-list li {
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   color: #444;
   padding: 0.2rem 0;
   padding-left: 1rem;
@@ -166,9 +182,9 @@ main {
 /* 教育经历列表项 */
 .plain-list li .year {
   display: inline-block;
-  min-width: 7.5rem;
+  min-width: 7rem;
   color: #888;
-  font-size: 0.85rem;
+  font-size: 0.82rem;
 }
 
 .plain-list li .school {
@@ -178,16 +194,16 @@ main {
 
 .plain-list li .major {
   display: block;
-  margin-left: 7.5rem;
+  margin-left: 7rem;
   color: #555;
-  font-size: 0.88rem;
+  font-size: 0.85rem;
 }
 
 .plain-list li .note {
   display: block;
-  margin-left: 7.5rem;
+  margin-left: 7rem;
   color: #999;
-  font-size: 0.82rem;
+  font-size: 0.8rem;
 }
 
 /* ===== 发表成果列表 ===== */
@@ -197,7 +213,7 @@ main {
 }
 
 .pub-list li {
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   color: #444;
   padding: 0.35rem 0;
   display: flex;
@@ -207,7 +223,7 @@ main {
 }
 
 .pub-list li .pub-date {
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   color: #999;
   min-width: 4.5rem;
   flex-shrink: 0;
@@ -216,11 +232,19 @@ main {
 .pub-list li .pub-title {
   color: #2c2c2c;
   flex: 1;
-  min-width: 200px;
+  min-width: 180px;
+}
+
+.pub-list li .pub-meta {
+  display: block;
+  width: 100%;
+  margin-left: 5rem;
+  font-size: 0.8rem;
+  color: #999;
 }
 
 .pub-list li .pub-id {
-  font-size: 0.78rem;
+  font-size: 0.75rem;
   color: #bbb;
   font-family: "SF Mono", "Cascadia Code", "Consolas", monospace;
   flex-shrink: 0;
@@ -230,7 +254,7 @@ main {
 .placeholder {
   color: #bbb;
   font-style: italic;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
 }
 
 /* ===== 分割线 ===== */
@@ -242,29 +266,31 @@ main {
 
 /* ===== Footer ===== */
 .site-footer {
-  text-align: center;
   color: #aaa;
-  font-size: 0.8rem;
+  font-size: 0.78rem;
 }
 
 /* ===== 响应式 ===== */
-@media (max-width: 600px) {
-  main {
-    padding: 2rem 1rem 1.5rem;
+@media (max-width: 700px) {
+  .layout {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    position: static;
+    width: 100%;
+    height: auto;
+    border-right: none;
+    border-bottom: 1px solid #eaeaea;
+    padding: 2rem 1.5rem 1.5rem;
+  }
+
+  .content {
+    padding: 2rem 1.5rem 1.5rem;
   }
 
   .name-zh {
     font-size: 1.5rem;
-  }
-
-  .header-row {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .avatar {
-    width: 70px;
-    height: 70px;
   }
 
   .plain-list li .year {
